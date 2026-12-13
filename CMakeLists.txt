@@ -22,9 +22,11 @@ set(SDL_TEST OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
     SDL2
     GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
-    GIT_TAG release-2.0.20
+    GIT_TAG release-2.30.11
     GIT_SHALLOW TRUE
 )
+
+set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 
 FetchContent_MakeAvailable(SDL2)
 
