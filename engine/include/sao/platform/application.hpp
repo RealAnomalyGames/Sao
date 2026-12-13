@@ -30,6 +30,10 @@ namespace sao
 
         const std::string& get_error() const;
 
+        void set_frame_callback(std::function<void()> callback);
+
+        Window& get_window();
+
     private:
         Window m_window;
 
@@ -37,5 +41,7 @@ namespace sao
         bool m_running;
 
         std::string m_error;
+
+        std::function<void()> m_frame_callback;
     };
 }
