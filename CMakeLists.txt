@@ -74,6 +74,7 @@ if(BUILD_TESTING)
         tests/src/engine_tests.cpp
         tests/src/platform_tests.cpp
         tests/src/rendering_tests.cpp
+        tests/src/input_tests.cpp
     )
 
     target_link_libraries(sao_tests PRIVATE sao_engine)
