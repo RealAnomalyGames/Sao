@@ -19,6 +19,8 @@ void test_result(const char* name, bool result)
     }
 }
 
+void run_platform_tests();
+
 int main()
 {
     sao::Engine engine;
@@ -63,6 +65,8 @@ int main()
         "Engine version is 0.1.0",
         std::string(sao::Engine::get_version()) == "0.1.0"
     );
+
+    run_platform_tests();
 
     std::cout << std::endl;
     std::cout << "==============================" << std::endl;
