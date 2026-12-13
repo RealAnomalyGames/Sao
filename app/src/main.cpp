@@ -1,6 +1,7 @@
 #include <iostream>
 
 #include <sao/core/engine.hpp>
+#include <sao/platform/application.hpp>
 
 int main()
 {
@@ -9,30 +10,57 @@ int main()
     std::cout << "     Neptune Corporation" << std::endl;
     std::cout << "==============================" << std::endl;
 
+    // Initialize engine
     sao::Engine engine;
 
-    sao::Engine::Config config;
-    config.application_name = "Sao-1X Test Application";
+    sao::Engine::Config engine_config;
+    engine_config.application_name = "Sao-1X";
 
-    if (!engine.initialize(config))
+    if (!engine.initialize(engine_config))
     {
-        std::cerr << "Failed to initialize Sao-1X."
+        std::cerr << "Engine initialization failed."
                   << std::endl;
 
         return 1;
     }
 
-    std::cout << "Engine initialized successfully."
+    // Configure application
+    sao::Application application;
+
+    sao::Application::Config config;
+
+    config.window.title = "Sao-1X";
+    config.window.width = 1280;
+    config.window.height = 720;
+    config.window.resizable = true;
+
+    // Initialize application
+    if (!application.initialize(config))
+    {
+        std::cerr << "Application initialization failed: "
+                  << application.get_error()
+                  << std::endl;
+
+        engine.shutdown();
+
+        return 1;
+    }
+
+    std::cout << "Sao-1X initialized successfully."
               << std::endl;
 
-    std::cout << "Engine version: "
-              << sao::Engine::get_version()
+    std::cout << "Application window created."
               << std::endl;
 
+    // Run application
+    int result = application.run();
+
+    // Shutdown
+    application.shutdown();
     engine.shutdown();
 
-    std::cout << "Engine shutdown successfully."
+    std::cout << "Sao-1X shut down successfully."
               << std::endl;
 
-    return 0;
+    return result;
 }
