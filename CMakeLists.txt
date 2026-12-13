@@ -40,7 +40,6 @@ add_library(sao_engine STATIC
 
     engine/src/graphics/renderer2d.cpp
     engine/src/graphics/texture.cpp
-    engine/src/graphics/sprite.cpp
     engine/src/graphics/camera2d.cpp
 )
 
