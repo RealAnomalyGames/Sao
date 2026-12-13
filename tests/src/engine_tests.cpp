@@ -21,6 +21,8 @@ void test_result(const char* name, bool result)
 
 void run_platform_tests();
 
+void run_rendering_tests();
+
 int main()
 {
     sao::Engine engine;
@@ -67,6 +69,7 @@ int main()
     );
 
     run_platform_tests();
+    run_rendering_tests();
 
     std::cout << std::endl;
     std::cout << "==============================" << std::endl;
