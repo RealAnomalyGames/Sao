@@ -80,6 +80,11 @@ namespace sao
                 }
             }
 
+            if (m_running && m_frame_callback)
+            {
+                m_frame_callback();
+            }
+
             SDL_Delay(1);
         }
 
@@ -118,5 +123,17 @@ namespace sao
     const std::string& Application::get_error() const
     {
         return m_error;
+    }
+
+    void Application::set_frame_callback(
+        std::function<void()> callback
+    )
+    {
+        m_frame_callback = callback;
+    }
+
+    Window& Application::get_window()
+    {
+        return m_window;
     }
 }
