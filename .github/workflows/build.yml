@@ -19,8 +19,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Configure CMake and download dependencies
+      - name: Configure CMake
+        run: cmake -S . -B build -A x64
+        if: runner.os == 'Windows'
+
+      - name: Configure CMake (Linux)
         run: cmake -S . -B build
+        if: runner.os == 'Linux'
 
       - name: Build Sao-1X
         run: cmake --build build --config Release
