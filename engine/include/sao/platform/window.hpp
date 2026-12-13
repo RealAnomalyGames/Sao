@@ -27,7 +27,12 @@ namespace sao
 
         bool is_open() const;
 
+        void swap_buffers();
+
+        void get_drawable_size(int& width, int& height) const;
+
     private:
         SDL_Window* m_window;
+        void* m_graphics_context;
     };
 }
