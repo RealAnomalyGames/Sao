@@ -37,7 +37,7 @@ add_library(sao_engine STATIC
     engine/src/core/engine.cpp
     engine/src/platform/window.cpp
     engine/src/platform/application.cpp
-
+    engine/src/platform/input.cpp
     engine/src/graphics/renderer2d.cpp
     engine/src/graphics/texture.cpp
     engine/src/graphics/camera2d.cpp
