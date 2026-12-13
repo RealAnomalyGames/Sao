@@ -1,48 +1,50 @@
-name: Sao-1X Build
+name: Sao-1X Release
 
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "GitHub Release tag"
+        required: true
+        default: "v0.3.0-preview.1"
+
+permissions:
+  contents: write
 
 jobs:
-  build:
-    name: Build (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          - windows-latest
-          - ubuntu-latest
+  release:
+    name: Build and Release (Windows x64)
+    runs-on: windows-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Linux dependencies
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            libgl1-mesa-dev \
-            libx11-dev \
-            libxext-dev \
-            libxrandr-dev \
-            libxcursor-dev \
-            libxi-dev \
-            libxinerama-dev \
-            libxss-dev
-
-      - name: Configure CMake (Windows)
-        if: runner.os == 'Windows'
+      - name: Configure CMake
         run: cmake -S . -B build -A x64
-
-      - name: Configure CMake (Linux)
-        if: runner.os == 'Linux'
-        run: cmake -S . -B build
 
       - name: Build Sao-1X
         run: cmake --build build --config Release
 
       - name: Run tests
         run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Verify executable
+        shell: pwsh
+        run: |
+          if (!(Test-Path "build/Release/sao1x.exe")) {
+              throw "Sao-1X executable was not found."
+          }
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          name: Sao-1X ${{ inputs.release_tag }}
+          target_commitish: main
+          prerelease: true
+          make_latest: false
+          overwrite_files: true
+          generate_release_notes: true
+          files: |
+            build/Release/sao1x.exe
