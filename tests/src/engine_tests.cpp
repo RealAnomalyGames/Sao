@@ -23,6 +23,7 @@ void run_platform_tests();
 void run_rendering_tests();
 void run_input_tests();
 void run_scene_tests();
+void run_asset_tests();
 
 int main()
 {
@@ -65,14 +66,15 @@ int main()
 
     // Test version
     test_result(
-        "Engine version is 0.5.0",
-        std::string(sao::Engine::get_version()) == "0.5.0"
+        "Engine version is 0.6.0",
+        std::string(sao::Engine::get_version()) == "0.6.0"
     );
 
     run_platform_tests();
     run_rendering_tests();
     run_input_tests();
     run_scene_tests();
+    run_asset_tests();
 
     std::cout << std::endl;
     std::cout << "==============================" << std::endl;
