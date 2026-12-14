@@ -22,6 +22,7 @@ void test_result(const char* name, bool result)
 void run_platform_tests();
 void run_rendering_tests();
 void run_input_tests();
+void run_scene_tests();
 
 int main()
 {
@@ -71,6 +72,7 @@ int main()
     run_platform_tests();
     run_rendering_tests();
     run_input_tests();
+    run_scene_tests();
 
     std::cout << std::endl;
     std::cout << "==============================" << std::endl;
