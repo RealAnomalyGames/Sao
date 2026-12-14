@@ -2,6 +2,7 @@
 
 #include <string>
 
+#include <sao/assets/asset_manager.hpp>
 #include <sao/scene/scene_manager.hpp>
 
 namespace sao {
@@ -15,6 +16,7 @@ public:
     Engine();
 
     bool initialize(const Config& config);
+
     void update(float delta_time);
     void shutdown();
 
@@ -23,11 +25,15 @@ public:
     SceneManager& scenes();
     const SceneManager& scenes() const;
 
+    AssetManager& assets();
+    const AssetManager& assets() const;
+
     static const char* get_version();
 
 private:
     Config m_config;
     SceneManager m_scenes;
+    AssetManager m_assets;
     bool m_initialized;
 };
 
