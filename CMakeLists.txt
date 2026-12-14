@@ -48,6 +48,9 @@ add_library(sao_engine STATIC
     engine/src/scene/game_object.cpp
     engine/src/scene/scene.cpp
     engine/src/scene/scene_manager.cpp
+
+    engine/src/assets/asset_manager.cpp
+    engine/src/assets/asset_types.cpp
 )
 
 target_include_directories(sao_engine
@@ -83,6 +86,7 @@ if(BUILD_TESTING)
         tests/src/rendering_tests.cpp
         tests/src/input_tests.cpp
         tests/src/scene_tests.cpp
+        tests/src/asset_tests.cpp
     )
 
     target_link_libraries(sao_tests PRIVATE sao_engine)
