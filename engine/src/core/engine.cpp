@@ -26,7 +26,12 @@ void Engine::update(float delta_time) {
 }
 
 void Engine::shutdown() {
+    // Destroy scene objects before releasing their assets.
     m_scenes.clear();
+
+    // Must be called while the graphics context is still alive.
+    m_assets.clear();
+
     m_initialized = false;
 }
 
@@ -42,8 +47,16 @@ const SceneManager& Engine::scenes() const {
     return m_scenes;
 }
 
+AssetManager& Engine::assets() {
+    return m_assets;
+}
+
+const AssetManager& Engine::assets() const {
+    return m_assets;
+}
+
 const char* Engine::get_version() {
-    return "0.5.0";
+    return "0.6.0";
 }
 
 }
