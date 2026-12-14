@@ -1,42 +1,49 @@
 #include <sao/core/engine.hpp>
 
-namespace sao
-{
-    Engine::Engine()
-        : m_initialized(false)
-    {
+namespace sao {
+
+Engine::Engine()
+    : m_initialized(false) {
+}
+
+bool Engine::initialize(const Config& config) {
+    if (m_initialized) {
+        return false;
     }
 
-    bool Engine::initialize(const Config& config)
-    {
-        if (m_initialized)
-        {
-            return false;
-        }
+    m_config = config;
+    m_initialized = true;
 
-        m_config = config;
-        m_initialized = true;
+    return true;
+}
 
-        return true;
+void Engine::update(float delta_time) {
+    if (!m_initialized) {
+        return;
     }
 
-    void Engine::shutdown()
-    {
-        if (!m_initialized)
-        {
-            return;
-        }
+    m_scenes.update(delta_time);
+}
 
-        m_initialized = false;
-    }
+void Engine::shutdown() {
+    m_scenes.clear();
+    m_initialized = false;
+}
 
-    bool Engine::is_initialized() const
-    {
-        return m_initialized;
-    }
+bool Engine::is_initialized() const {
+    return m_initialized;
+}
 
-    const char* Engine::get_version()
-    {
-        return "0.4.0";
-    }
+SceneManager& Engine::scenes() {
+    return m_scenes;
+}
+
+const SceneManager& Engine::scenes() const {
+    return m_scenes;
+}
+
+const char* Engine::get_version() {
+    return "0.5.0";
+}
+
 }
