@@ -38,9 +38,16 @@ add_library(sao_engine STATIC
     engine/src/platform/window.cpp
     engine/src/platform/application.cpp
     engine/src/platform/input.cpp
+    
     engine/src/graphics/renderer2d.cpp
     engine/src/graphics/texture.cpp
     engine/src/graphics/camera2d.cpp
+
+    engine/src/scene/transform.cpp
+    engine/src/scene/component.cpp
+    engine/src/scene/game_object.cpp
+    engine/src/scene/scene.cpp
+    engine/src/scene/scene_manager.cpp
 )
 
 target_include_directories(sao_engine
