@@ -2,6 +2,7 @@
 
 #include <SDL.h>
 #include <SDL_opengl.h>
+#include <SDL_image.h>
 
 namespace sao
 {
@@ -22,7 +23,7 @@ namespace sao
         if (m_id != 0)
             return false;
 
-        SDL_Surface* original = SDL_LoadBMP(path.c_str());
+        SDL_Surface* surface = IMG_Load(path.c_str());
 
         if (!original)
             return false;
