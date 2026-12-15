@@ -46,4 +46,24 @@ void run_asset_tests() {
         "Clearing empty asset manager succeeds",
         assets.get_texture_count() == 0
     );
+
+    test_result(
+        "BMP texture extension is supported",
+        assets.is_supported_texture("resources/test.bmp")
+    );
+
+    test_result(
+        "PNG texture extension is supported",
+        assets.is_supported_texture("resources/test.png")
+    );
+
+    test_result(
+        "Unsupported texture extension is rejected",
+        !assets.is_supported_texture("resources/test.jpg")
+    );
+
+    test_result(
+        "Missing asset inspection reports nonexistent file",
+        !assets.inspect_asset("missing.png").exists
+    );
 }
