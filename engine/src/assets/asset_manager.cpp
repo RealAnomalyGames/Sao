@@ -1,5 +1,7 @@
 #include <sao/assets/asset_manager.hpp>
 
+#include <algorithm>
+#include <cctype>
 #include <filesystem>
 #include <system_error>
 #include <utility>
@@ -16,8 +18,7 @@ std::string AssetManager::normalize_path(const std::string& path) const {
     std::filesystem::path file_path(path);
 
     std::error_code error;
-    std::filesystem::path absolute_path =
-        std::filesystem::absolute(file_path, error);
+    auto absolute_path = std::filesystem::absolute(file_path, error);
 
     if (!error) {
         file_path = absolute_path;
@@ -26,21 +27,76 @@ std::string AssetManager::normalize_path(const std::string& path) const {
     return file_path.lexically_normal().generic_string();
 }
 
-Texture* AssetManager::load_texture(const std::string& path) {
+AssetInfo AssetManager::inspect_asset(const std::string& path) const {
+    AssetInfo info;
+
     if (path.empty()) {
+        return info;
+    }
+
+    info.path = normalize_path(path);
+
+    std::error_code error;
+
+    info.exists = std::filesystem::is_regular_file(info.path, error);
+
+    if (error || !info.exists) {
+        return info;
+    }
+
+    info.file_size = std::filesystem::file_size(info.path, error);
+
+    if (error) {
+        info.file_size = 0;
+    }
+
+    std::string extension =
+        std::filesystem::path(info.path).extension().string();
+
+    std::transform(
+        extension.begin(),
+        extension.end(),
+        extension.begin(),
+        [](unsigned char c) {
+            return static_cast<char>(std::tolower(c));
+        }
+    );
+
+    if (extension == ".bmp" || extension == ".png") {
+        info.type = AssetType::Texture;
+        info.supported = true;
+    }
+
+    return info;
+}
+
+bool AssetManager::is_supported_texture(
+    const std::string& path
+) const {
+    AssetInfo info = inspect_asset(path);
+
+    return info.exists &&
+           info.supported &&
+           info.type == AssetType::Texture;
+}
+
+Texture* AssetManager::import_texture(const std::string& path) {
+    return load_texture(path);
+}
+
+Texture* AssetManager::load_texture(const std::string& path) {
+    if (!is_supported_texture(path)) {
         return nullptr;
     }
 
     const std::string key = normalize_path(path);
 
-    // Return the cached texture if it is already loaded.
     auto existing = m_textures.find(key);
 
     if (existing != m_textures.end()) {
         return existing->second.get();
     }
 
-    // Create and load a new texture.
     auto texture = std::make_unique<Texture>();
 
     if (!texture->load(key)) {
