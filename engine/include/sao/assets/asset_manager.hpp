@@ -5,6 +5,7 @@
 #include <string>
 #include <unordered_map>
 
+#include <sao/assets/asset_types.hpp>
 #include <sao/graphics/texture.hpp>
 
 namespace sao {
@@ -17,7 +18,13 @@ public:
     AssetManager(const AssetManager&) = delete;
     AssetManager& operator=(const AssetManager&) = delete;
 
+    AssetInfo inspect_asset(const std::string& path) const;
+
+    bool is_supported_texture(const std::string& path) const;
+
+    Texture* import_texture(const std::string& path);
     Texture* load_texture(const std::string& path);
+
     Texture* get_texture(const std::string& path) const;
 
     bool has_texture(const std::string& path) const;
