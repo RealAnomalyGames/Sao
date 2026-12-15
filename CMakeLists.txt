@@ -29,6 +29,26 @@ FetchContent_Declare(
 set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 FetchContent_MakeAvailable(SDL2)
 
+# SDL2_image
+set(SDL2IMAGE_VENDORED ON CACHE BOOL "" FORCE)
+set(SDL2IMAGE_BMP ON CACHE BOOL "" FORCE)
+set(SDL2IMAGE_PNG ON CACHE BOOL "" FORCE)
+
+set(SDL2IMAGE_GIF OFF CACHE BOOL "" FORCE)
+set(SDL2IMAGE_JPG OFF CACHE BOOL "" FORCE)
+set(SDL2IMAGE_TIF OFF CACHE BOOL "" FORCE)
+set(SDL2IMAGE_WEBP OFF CACHE BOOL "" FORCE)
+
+FetchContent_Declare(
+    SDL2_image
+    GIT_REPOSITORY https://github.com/libsdl-org/SDL_image.git
+    GIT_TAG release-2.8.8
+    GIT_SHALLOW TRUE
+    GIT_SUBMODULES_RECURSE TRUE
+)
+
+FetchContent_MakeAvailable(SDL2_image)
+
 # OpenGL
 find_package(OpenGL REQUIRED)
 
@@ -69,6 +89,7 @@ target_link_libraries(sao_engine
         SDL2::SDL2-static
     PRIVATE
         OpenGL::GL
+        SDL2_image::SDL2_image
 )
 
 # Application
