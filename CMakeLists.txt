@@ -131,7 +131,7 @@ if(BUILD_TESTING)
     )
 
     target_link_libraries(sao_tests PRIVATE sao_engine)
-    target_link_libraries(sao_tests PRIVATE SDL2_image::SDL2_image)
+    target_link_libraries(sao_tests PRIVATE SDL2_image::SDL2_image-static)
 
     add_test(
         NAME Sao1X_Engine_Tests
