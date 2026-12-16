@@ -107,11 +107,8 @@ target_compile_definitions(sao_engine
 )
 
 target_link_libraries(sao_engine
-    PUBLIC
-        SDL2::SDL2-static
-    PRIVATE
-        OpenGL::GL
-        SDL2_image::SDL2_image
+    PUBLIC SDL2::SDL2-static
+    PRIVATE OpenGL::GL SDL2_image::SDL2_image-static
 )
 
 # Application
