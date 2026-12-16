@@ -108,6 +108,7 @@ if(BUILD_TESTING)
         tests/src/input_tests.cpp
         tests/src/scene_tests.cpp
         tests/src/asset_tests.cpp
+        tests/src/asset_fixtures.cpp
     )
 
     target_link_libraries(sao_tests PRIVATE sao_engine)
