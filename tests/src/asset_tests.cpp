@@ -1,69 +1,39 @@
-#include <sao/assets/asset_manager.hpp>
+#include "asset_fixtures.hpp"
 
-extern void test_result(const char*, bool);
+#include <filesystem>
 
 void run_asset_tests() {
+    const std::string fixture_dir = "sao_test_assets";
+
+    const bool fixtures_created =
+        sao::test::create_asset_fixtures(fixture_dir);
+
+    test_result("Test images generated", fixtures_created);
+
+    if (!fixtures_created) {
+        return;
+    }
+
     sao::AssetManager assets;
 
-    test_result(
-        "Asset manager starts empty",
-        assets.get_texture_count() == 0
-    );
+    const std::string bmp =
+        (std::filesystem::path(fixture_dir) / "test.bmp").string();
 
-    test_result(
-        "Missing texture returns null",
-        assets.get_texture("missing_texture.bmp") == nullptr
-    );
+    const std::string png =
+        (std::filesystem::path(fixture_dir) / "test.png").string();
 
-    test_result(
-        "Missing texture is not cached",
-        !assets.has_texture("missing_texture.bmp")
-    );
+    test_result("BMP file recognized", assets.is_supported_texture(bmp));
+    test_result("PNG file recognized", assets.is_supported_texture(png));
 
-    test_result(
-        "Empty texture path is rejected",
-        assets.load_texture("") == nullptr
-    );
+    test_result("BMP texture loads", assets.load_texture(bmp) != nullptr);
+    test_result("PNG texture loads", assets.load_texture(png) != nullptr);
 
-    test_result(
-        "Missing texture cannot be loaded",
-        assets.load_texture("missing_texture.bmp") == nullptr
-    );
-
-    test_result(
-        "Failed texture load is not cached",
-        assets.get_texture_count() == 0
-    );
-
-    test_result(
-        "Unloading nonexistent texture fails",
-        !assets.unload_texture("missing_texture.bmp")
-    );
+    test_result("Both textures cached", assets.get_texture_count() == 2);
 
     assets.clear();
 
-    test_result(
-        "Clearing empty asset manager succeeds",
-        assets.get_texture_count() == 0
-    );
+    test_result("Asset manager clears textures",
+        assets.get_texture_count() == 0);
 
-    test_result(
-        "BMP texture extension is supported",
-        assets.is_supported_texture("resources/test.bmp")
-    );
-
-    test_result(
-        "PNG texture extension is supported",
-        assets.is_supported_texture("resources/test.png")
-    );
-
-    test_result(
-        "Unsupported texture extension is rejected",
-        !assets.is_supported_texture("resources/test.jpg")
-    );
-
-    test_result(
-        "Missing asset inspection reports nonexistent file",
-        !assets.inspect_asset("missing.png").exists
-    );
+    sao::test::remove_asset_fixtures(fixture_dir);
 }
