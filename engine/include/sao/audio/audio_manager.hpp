@@ -29,7 +29,7 @@ public:
     bool load_sound(const std::string& path);
 
     bool play_music(const std::string& path, int loops = -1);
-    bool play_sound(const std::string& path, int loops = 0);
+    int play_sound(const std::string& path, int loops = 0);
 
     void pause_music();
     void resume_music();
