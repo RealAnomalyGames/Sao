@@ -1,8 +1,8 @@
-#include <sao/graphics/texture.hpp>
+#include "sao/graphics/texture.hpp"
 
 #include <SDL.h>
-#include <SDL_opengl.h>
 #include <SDL_image.h>
+#include <SDL_opengl.h>
 
 namespace sao
 {
@@ -18,12 +18,14 @@ namespace sao
         unload();
     }
 
-    bool Texture::load(const std::string& path) {
+    bool Texture::load(const std::string& path)
+    {
         unload();
 
         SDL_Surface* original = IMG_Load(path.c_str());
 
-        if (!original) {
+        if (!original)
+        {
             return false;
         }
 
@@ -35,12 +37,13 @@ namespace sao
 
         SDL_FreeSurface(original);
 
-        if (!surface) {
+        if (!surface)
+        {
             return false;
         }
 
-        glGenTextures(1, &m_texture_id);
-        glBindTexture(GL_TEXTURE_2D, m_texture_id);
+        glGenTextures(1, &m_id);
+        glBindTexture(GL_TEXTURE_2D, m_id);
 
         glTexImage2D(
             GL_TEXTURE_2D,
@@ -54,8 +57,17 @@ namespace sao
             surface->pixels
         );
 
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glTexParameteri(
+            GL_TEXTURE_2D,
+            GL_TEXTURE_MIN_FILTER,
+            GL_NEAREST
+        );
+
+        glTexParameteri(
+            GL_TEXTURE_2D,
+            GL_TEXTURE_MAG_FILTER,
+            GL_NEAREST
+        );
 
         m_width = surface->w;
         m_height = surface->h;
@@ -64,7 +76,7 @@ namespace sao
 
         glBindTexture(GL_TEXTURE_2D, 0);
 
-        return true;
+        return m_id != 0;
     }
 
     void Texture::unload()
@@ -72,11 +84,11 @@ namespace sao
         if (m_id != 0)
         {
             glDeleteTextures(1, &m_id);
-
             m_id = 0;
-            m_width = 0;
-            m_height = 0;
         }
+
+        m_width = 0;
+        m_height = 0;
     }
 
     bool Texture::is_loaded() const
