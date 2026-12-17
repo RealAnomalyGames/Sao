@@ -67,8 +67,8 @@ int main()
 
     // Test version
     test_result(
-        "Engine version is 0.6.0",
-        std::string(sao::Engine::get_version()) == "0.6.0"
+        "Engine version is 0.7.0",
+        std::string(sao::Engine::get_version()) == "0.7.0"
     );
 
     run_platform_tests();
