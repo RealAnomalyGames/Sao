@@ -125,6 +125,7 @@ add_library(sao_engine STATIC
 
     engine/src/assets/asset_manager.cpp
     engine/src/assets/asset_types.cpp
+    engine/src/audio/audio_manager.cpp
 )
 
 target_include_directories(sao_engine
