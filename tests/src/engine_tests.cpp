@@ -24,6 +24,7 @@ void run_rendering_tests();
 void run_input_tests();
 void run_scene_tests();
 void run_asset_tests();
+void run_audio_tests();
 
 int main()
 {
@@ -75,6 +76,7 @@ int main()
     run_input_tests();
     run_scene_tests();
     run_asset_tests();
+    run_audio_tests();
 
     std::cout << std::endl;
     std::cout << "==============================" << std::endl;
