@@ -4,6 +4,7 @@
 
 #include <sao/assets/asset_manager.hpp>
 #include <sao/scene/scene_manager.hpp>
+#include <sao/audio/audio_manager.hpp>
 
 namespace sao {
 
@@ -28,6 +29,9 @@ public:
     AssetManager& assets();
     const AssetManager& assets() const;
 
+    AudioManager& audio();
+    const AudioManager& audio() const;
+
     static const char* get_version();
 
 private:
@@ -35,6 +39,7 @@ private:
     SceneManager m_scenes;
     AssetManager m_assets;
     bool m_initialized;
+    AudioManager m_audio;
 };
 
 }
