@@ -71,6 +71,38 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(SDL2_image)
 
+# SDL2_mixer configuration
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+
+set(SDL2MIXER_INSTALL OFF CACHE BOOL "" FORCE)
+set(SDL2MIXER_SAMPLES OFF CACHE BOOL "" FORCE)
+set(SDL2MIXER_VENDORED ON CACHE BOOL "" FORCE)
+
+# Required audio formats
+set(SDL2MIXER_WAVE ON CACHE BOOL "" FORCE)
+set(SDL2MIXER_MP3 ON CACHE BOOL "" FORCE)
+set(SDL2MIXER_MP3_MINIMP3 ON CACHE BOOL "" FORCE)
+set(SDL2MIXER_VORBIS "STB" CACHE STRING "" FORCE)
+
+# Disable unrelated formats and features
+set(SDL2MIXER_FLAC OFF CACHE BOOL "" FORCE)
+set(SDL2MIXER_GME OFF CACHE BOOL "" FORCE)
+set(SDL2MIXER_MOD OFF CACHE BOOL "" FORCE)
+set(SDL2MIXER_MIDI OFF CACHE BOOL "" FORCE)
+set(SDL2MIXER_OPUS OFF CACHE BOOL "" FORCE)
+set(SDL2MIXER_WAVPACK OFF CACHE BOOL "" FORCE)
+set(SDL2MIXER_CMD OFF CACHE BOOL "" FORCE)
+
+FetchContent_Declare(
+    SDL2_mixer
+    GIT_REPOSITORY https://github.com/libsdl-org/SDL_mixer.git
+    GIT_TAG release-2.8.1
+    GIT_SHALLOW TRUE
+    GIT_SUBMODULES_RECURSE TRUE
+)
+
+FetchContent_MakeAvailable(SDL2_mixer)
+
 # OpenGL
 find_package(OpenGL REQUIRED)
 
@@ -108,7 +140,10 @@ target_compile_definitions(sao_engine
 
 target_link_libraries(sao_engine
     PUBLIC SDL2::SDL2-static
-    PRIVATE OpenGL::GL SDL2_image::SDL2_image-static
+    PRIVATE
+        OpenGL::GL
+        SDL2_image::SDL2_image-static
+        SDL2_mixer::SDL2_mixer-static
 )
 
 # Application
