@@ -26,8 +26,9 @@ void Engine::update(float delta_time) {
 }
 
 void Engine::shutdown() {
-    // Destroy scene objects before releasing their assets.
     m_scenes.clear();
+
+    m_audio.shutdown();
 
     // Must be called while the graphics context is still alive.
     m_assets.clear();
