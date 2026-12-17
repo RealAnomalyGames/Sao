@@ -140,11 +140,12 @@ target_compile_definitions(sao_engine
 )
 
 target_link_libraries(sao_engine
-    PUBLIC SDL2::SDL2-static
+    PUBLIC
+        SDL2::SDL2-static
+        SDL2_mixer::SDL2_mixer-static
     PRIVATE
         OpenGL::GL
         SDL2_image::SDL2_image-static
-        SDL2_mixer::SDL2_mixer-static
 )
 
 # Application
