@@ -56,6 +56,14 @@ const AssetManager& Engine::assets() const {
     return m_assets;
 }
 
+AudioManager& Engine::audio() {
+    return m_audio;
+}
+
+const AudioManager& Engine::audio() const {
+    return m_audio;
+}
+
 const char* Engine::get_version() {
     return "0.6.0";
 }
