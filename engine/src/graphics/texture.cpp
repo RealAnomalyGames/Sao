@@ -18,15 +18,14 @@ namespace sao
         unload();
     }
 
-    bool Texture::load(const std::string& path)
-    {
-        if (m_id != 0)
-            return false;
+    bool Texture::load(const std::string& path) {
+        unload();
 
-        SDL_Surface* surface = IMG_Load(path.c_str());
+        SDL_Surface* original = IMG_Load(path.c_str());
 
-        if (!original)
+        if (!original) {
             return false;
+        }
 
         SDL_Surface* surface = SDL_ConvertSurfaceFormat(
             original,
@@ -36,37 +35,12 @@ namespace sao
 
         SDL_FreeSurface(original);
 
-        if (!surface)
+        if (!surface) {
             return false;
+        }
 
-        glGenTextures(1, &m_id);
-        glBindTexture(GL_TEXTURE_2D, m_id);
-
-        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-
-        glTexParameteri(
-            GL_TEXTURE_2D,
-            GL_TEXTURE_MIN_FILTER,
-            GL_LINEAR
-        );
-
-        glTexParameteri(
-            GL_TEXTURE_2D,
-            GL_TEXTURE_MAG_FILTER,
-            GL_LINEAR
-        );
-
-        glTexParameteri(
-            GL_TEXTURE_2D,
-            GL_TEXTURE_WRAP_S,
-            GL_CLAMP
-        );
-
-        glTexParameteri(
-            GL_TEXTURE_2D,
-            GL_TEXTURE_WRAP_T,
-            GL_CLAMP
-        );
+        glGenTextures(1, &m_texture_id);
+        glBindTexture(GL_TEXTURE_2D, m_texture_id);
 
         glTexImage2D(
             GL_TEXTURE_2D,
@@ -80,6 +54,9 @@ namespace sao
             surface->pixels
         );
 
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+
         m_width = surface->w;
         m_height = surface->h;
 
@@ -87,7 +64,7 @@ namespace sao
 
         glBindTexture(GL_TEXTURE_2D, 0);
 
-        return m_id != 0;
+        return true;
     }
 
     void Texture::unload()
