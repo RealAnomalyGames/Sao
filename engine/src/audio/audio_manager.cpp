@@ -19,6 +19,10 @@ AudioManager::~AudioManager() {
     shutdown();
 }
 
+bool AudioManager::initialize() {
+    return initialize(Config{});
+}
+
 bool AudioManager::initialize(const Config& config) {
     if (m_initialized) {
         return false;
