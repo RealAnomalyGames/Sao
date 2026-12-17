@@ -162,7 +162,7 @@ bool AudioManager::play_music(const std::string& path, int loops) {
     return Mix_PlayMusic(music, loops) == 0;
 }
 
-bool AudioManager::play_sound(const std::string& path, int loops) {
+int AudioManager::play_sound(const std::string& path, int loops) {
     if (!m_initialized || loops < 0) {
         return -1;
     }
