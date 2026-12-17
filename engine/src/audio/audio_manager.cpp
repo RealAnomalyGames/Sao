@@ -263,11 +263,8 @@ void AudioManager::unload_music(const std::string& path) {
         return;
     }
 
-    if (Mix_GetMusicType(it->second) != MUS_NONE &&
-        Mix_PlayingMusic() &&
-        Mix_GetMusicType(nullptr) != MUS_NONE) {
-        Mix_HaltMusic();
-    }
+    // Stop music before freeing a cached music resource.
+    Mix_HaltMusic();
 
     Mix_FreeMusic(it->second);
     m_music.erase(it);
