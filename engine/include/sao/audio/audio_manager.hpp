@@ -19,7 +19,8 @@ public:
     AudioManager();
     ~AudioManager();
 
-    bool initialize(const Config& config = Config{});
+    bool initialize();
+    bool initialize(const Config& config);
     void shutdown();
 
     bool is_initialized() const;
