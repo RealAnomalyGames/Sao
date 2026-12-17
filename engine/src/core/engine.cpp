@@ -65,7 +65,7 @@ const AudioManager& Engine::audio() const {
 }
 
 const char* Engine::get_version() {
-    return "0.6.0";
+    return "0.7.0";
 }
 
 }
